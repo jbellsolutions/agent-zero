@@ -4,7 +4,7 @@ Minimal multi-turn agent loop (educational template).
 No external API keys required: uses a tiny FakeModel for demonstration.
 Replace FakeModel with your L1 transport (Anthropic, OpenAI, local, etc.).
 
-Run: python templates/claude-code-style-harness/python/minimal_turn_loop.py
+Run: python3 python/minimal_turn_loop.py (from coding-agent-harness/)
 """
 
 from __future__ import annotations

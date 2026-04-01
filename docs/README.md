@@ -8,7 +8,7 @@ To begin with Agent Zero, follow the links below for detailed guides on various 
 - **[Architecture Overview](architecture.md):** Understand the internal workings of the framework.
 - **[Contributing](contribution.md):** Learn how to contribute to the Agent Zero project.
 - **[Troubleshooting and FAQ](troubleshooting.md):** Find answers to common issues and questions.
-- **[Claude Code–style harness template](claude-code-style-harness.md):** Specs, checklists, and a minimal agent loop for building your own terminal coding agent.
+- **[Coding agent harness template](claude-code-style-harness.md):** Standalone specs and minimal loop ([coding-agent-harness/](../coding-agent-harness/README.md)); optional mapping to this fork.
 ##
 ### Your experience with Agent Zero starts now!
 
