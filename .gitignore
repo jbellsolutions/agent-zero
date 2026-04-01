@@ -1,3 +1,6 @@
+# Local nested clone of anomalyco/opencode (separate Git repo; push to your fork manually)
+opencode-claude/
+
 **/.DS_Store
 **/.env
 **/__pycache__/
