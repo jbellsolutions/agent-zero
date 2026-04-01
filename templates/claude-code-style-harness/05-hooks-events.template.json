@@ -1,0 +1,40 @@
+{
+  "$comment": "Template for hook configuration. Adapt keys to your runtime (Claude Code, custom CLI, etc.).",
+  "hook_phases": [
+    "SessionStart",
+    "SessionStop",
+    "PreToolUse",
+    "PostToolUse",
+    "UserPromptSubmit",
+    "Stop"
+  ],
+  "examples": [
+    {
+      "phase": "PreToolUse",
+      "matcher": "Shell|Bash",
+      "handler": "path/to/handler.js_or_py",
+      "description": "Block dangerous flags or remind about sandbox"
+    },
+    {
+      "phase": "PostToolUse",
+      "matcher": "*",
+      "handler": "path/to/audit_log.py",
+      "description": "Append structured audit entry"
+    }
+  ],
+  "profiles": {
+    "minimal": {
+      "enabled_phases": ["PreToolUse"]
+    },
+    "standard": {
+      "enabled_phases": ["SessionStart", "PreToolUse", "PostToolUse", "SessionStop"]
+    },
+    "strict": {
+      "enabled_phases": ["SessionStart", "UserPromptSubmit", "PreToolUse", "PostToolUse", "Stop", "SessionStop"]
+    }
+  },
+  "environment_overrides": {
+    "HOOK_PROFILE": "standard",
+    "DISABLED_HOOKS": ""
+  }
+}
