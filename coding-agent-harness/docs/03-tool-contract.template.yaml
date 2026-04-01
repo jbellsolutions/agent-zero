@@ -1,0 +1,53 @@
+# Copy to tools/<name>.yaml — one file per tool
+# Fill every field before exposing a tool to the model.
+
+tool:
+  name: "" # machine name exposed to the model
+  display_name: ""
+  version: "0.1.0"
+
+description: |
+  # What the model should know (keep factual; no marketing)
+
+input_schema:
+  type: object
+  required: []
+  properties: {}
+  # Example:
+  # properties:
+  #   path:
+  #     type: string
+  #     description: Absolute or workspace-relative path
+
+permission:
+  default: deny # allow | ask_user | deny
+  rationale: ""
+
+  # Conditions that upgrade to ask_user or deny
+  rules:
+    - when: ""
+      effect: ""
+
+execution:
+  sandbox: none # none | container | vm | remote
+  timeout_seconds: 60
+  max_output_bytes: 1048576
+
+  allowed_paths: [] # globs or roots; empty = inherit global policy
+  blocked_paths: []
+
+  network: false # true | false | restricted
+
+observability:
+  log_inputs: true # if false, document why
+  log_outputs: true
+  pii_policy: redact # none | redact | hash
+
+ui:
+  # How invocations appear in your UI (if any)
+  progress_events: false
+  collapsible_result: true
+
+tests:
+  golden_cases: [] # list of { input, expected_shape_or_fixture }
+  must_not_succeed: [] # abuse cases that must fail closed
